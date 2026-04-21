@@ -1,0 +1,218 @@
+/* ============================================
+   PÁGINA - PORTADA
+   ============================================ */
+
+.page-portada {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-3xl) var(--spacing-xl);
+}
+
+.portada-container {
+  max-width: 1200px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== TÍTULO PRINCIPAL ===== */
+.titulo-principal {
+  font-size: clamp(var(--text-3xl), 8vw, var(--text-5xl));
+  margin-bottom: var(--spacing-lg);
+}
+
+.text-x {
+  color: var(--color-x);
+  text-shadow: 0 0 20px var(--color-x-glow);
+}
+
+.text-vs {
+  color: var(--text-secondary);
+  font-size: 0.7em;
+}
+
+.text-y {
+  color: var(--color-y);
+  text-shadow: 0 0 20px var(--color-y-glow);
+}
+
+.subtitulo {
+  font-size: clamp(var(--text-base), 4vw, var(--text-xl));
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ===== EQUIPO (4 INTEGRANTES) ===== */
+.portada-equipo {
+  margin-top: var(--spacing-3xl);
+}
+
+.equipo-titulo {
+  font-size: var(--text-xl);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+  font-weight: 500;
+}
+
+.equipo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xl);
+}
+
+.integrante-card {
+  text-align: center;
+  flex: 1;
+  min-width: 140px;
+  max-width: 180px;
+  animation: fadeInUp 0.5s ease forwards;
+  opacity: 0;
+}
+
+.integrante-foto {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto var(--spacing-md);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--color-y);
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.integrante-foto:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--color-y-glow);
+  border-color: var(--color-x);
+}
+
+.integrante-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.integrante-nombre {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  font-size: var(--text-sm);
+}
+
+.integrante-rol {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ===== CARD DE INFORMACIÓN ACADÉMICA ===== */
+.portada-info-card {
+  margin-top: var(--spacing-3xl);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.info-card {
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-hover));
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl) var(--spacing-2xl);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  transition: all var(--transition-normal);
+  box-shadow: var(--shadow-md);
+  max-width: 500px;
+  width: 100%;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-y);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.info-card-icon {
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--color-x), var(--color-y));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.info-card-content {
+  text-align: left;
+  flex: 1;
+}
+
+.info-materia {
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.info-carrera {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+.info-carrera:first-of-type {
+  margin-top: 0;
+}
+
+/* ===== BOTÓN ===== */
+.portada-button {
+  margin-top: var(--spacing-2xl);
+}
+
+/* ===== FECHA ===== */
+.portada-fecha {
+  margin-top: var(--spacing-3xl);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .page-portada {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .equipo-grid {
+    gap: var(--spacing-lg);
+  }
+
+  .integrante-foto {
+    width: 90px;
+    height: 90px;
+  }
+
+  .integrante-nombre {
+    font-size: var(--text-xs);
+  }
+
+  .info-card {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .info-card-content {
+    text-align: center;
+  }
+
+  .info-card-icon {
+    font-size: 2.5rem;
+  }
+
+  .info-materia {
+    font-size: var(--text-base);
+  }
+}

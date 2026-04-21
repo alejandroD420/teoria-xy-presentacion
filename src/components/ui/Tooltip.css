@@ -1,0 +1,98 @@
+/* ============================================
+   TOOLTIP COMPONENT - Estilo premium
+   Adaptado del código funcional
+   ============================================ */
+
+/* Texto que activa el tooltip */
+.termino-con-tooltip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dashed var(--color-y);
+  display: inline-block;
+  transition: all var(--transition-fast);
+}
+
+.termino-con-tooltip:hover {
+  color: var(--color-y);
+  border-bottom-color: var(--color-y);
+}
+
+/* Tooltip modal - se renderiza en body */
+.tooltip-modal {
+  position: fixed;
+  background: rgba(10, 20, 40, 0.98);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-y);
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: white;
+  font-size: 14px;
+  width: 300px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(16, 185, 129, 0.3);
+  animation: aparecer 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  pointer-events: none;
+  text-align: left;
+  line-height: 1.5;
+}
+
+/* Flecha que apunta al cursor */
+.tooltip-flecha {
+  position: absolute;
+  top: 100%;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--color-y);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* Animación de entrada */
+@keyframes aparecer {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Contenido interno */
+.definicion {
+  margin: 10px 0 0 0;
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+.ingles {
+  color: #ffd700;
+  margin: 10px 0 0 0;
+  font-size: 12px;
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.espanol {
+  color: var(--color-y);
+  margin: 5px 0 0 0;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tooltip-modal strong {
+  color: var(--color-y);
+  font-size: 18px;
+  display: block;
+  margin-bottom: 5px;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}

@@ -1,0 +1,96 @@
+// src/pages/Ruleta/utils.js
+// Datos específicos de la página Ruleta
+
+export const retosBase = [
+    {
+        id: 1,
+        nombre: "🎭 ACTÚA",
+        color: "#dc2626",
+        descripcion: "Representa una situación de Teoría X o Y sin palabras",
+        pregunta: "Actúa una situación",
+        ayuda: "El equipo debe adivinar",
+    },
+    {
+        id: 2,
+        nombre: "📖 DEFINE",
+        color: "#10b981",
+        descripcion: "Define el concepto",
+        pregunta: "Define: OWNERSHIP",
+        ayuda: "Sentido de pertenencia",
+    },
+    {
+        id: 3,
+        nombre: "⚖️ COMPARA",
+        color: "#f59e0b",
+        descripcion: "Diferencia entre X y Y",
+        pregunta: "Diferencia clave",
+        ayuda: "X: control, Y: autonomía",
+    },
+    {
+        id: 4,
+        nombre: "🔧 APLICA",
+        color: "#8b5cf6",
+        descripcion: "Aplica Teoría Y",
+        pregunta: "Junior comete error",
+        ayuda: "No castigar, educar",
+    },
+    {
+        id: 5,
+        nombre: "🗣️ DEBATE",
+        color: "#ec4898",
+        descripcion: "Debate la frase",
+        pregunta: "'Programadores necesitan supervisión'",
+        ayuda: "Moderador evalúa",
+    },
+    {
+        id: 6,
+        nombre: "⭐ BONUS",
+        color: "#06b6d4",
+        descripcion: "Experiencia personal",
+        pregunta: "Cuenta tu experiencia",
+        ayuda: "Moderador evalúa",
+    },
+    {
+        id: 7,
+        nombre: "🔍 IDENTIFICA",
+        color: "#a855f7",
+        descripcion: "Identifica la teoría",
+        pregunta: "'Líder delega y confía'",
+        ayuda: "Teoría Y",
+    },
+    {
+        id: 8,
+        nombre: "🏆 LIDERAZGO",
+        color: "#eab308",
+        descripcion: "Características líder Y",
+        pregunta: "3 características",
+        ayuda: "Confianza, delegar, escuchar",
+    },
+    {
+        id: 9,
+        nombre: "📊 MÉTRICAS",
+        color: "#14b8a6",
+        descripcion: "Métricas absurdas",
+        pregunta: "Problemas líneas de código",
+        ayuda: "Código inflado",
+    },
+    {
+        id: 10,
+        nombre: "🔄 BURNOUT",
+        color: "#ef4444",
+        descripcion: "Explica burnout",
+        pregunta: "¿Qué es burnout?",
+        ayuda: "Agotamiento extremo",
+    },
+]
+
+export const coloresEquipos = [
+    { icono: "🔴", color: "#dc2626", bg: "rgba(220,38,38,0.1)" },
+    { icono: "🟡", color: "#f59e0b", bg: "rgba(245,158,11,0.1)" },
+    { icono: "🟢", color: "#10b981", bg: "rgba(16,185,129,0.1)" },
+    { icono: "🔵", color: "#3b82f6", bg: "rgba(59,130,246,0.1)" },
+    { icono: "🟣", color: "#a855f7", bg: "rgba(168,85,247,0.1)" },
+    { icono: "🟠", color: "#f97316", bg: "rgba(249,115,22,0.1)" },
+    { icono: "⚪", color: "#94a3b8", bg: "rgba(148,163,184,0.1)" },
+    { icono: "💗", color: "#ec4898", bg: "rgba(236,72,152,0.1)" },
+]

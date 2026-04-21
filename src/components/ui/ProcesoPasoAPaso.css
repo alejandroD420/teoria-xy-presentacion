@@ -1,0 +1,363 @@
+/* ============================================
+   PROCESO PASO A PASO - Efecto Pigmalión
+   ============================================ */
+
+.proceso-pasoapaso {
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-card));
+  border-radius: var(--radius-xl);
+  margin: var(--spacing-xl) 0;
+}
+
+.proceso-fondo-decorativo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.15;
+}
+
+.proceso-red-lineas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.proceso-puntos-flotantes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 30% 50%, var(--color-y) 20 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, var(--color-x) 20 0%, transparent 50%);
+}
+
+.proceso-contenido {
+  position: relative;
+  z-index: 10;
+  max-width: 1400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.proceso-titulo {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-y);
+  margin-bottom: 20px;
+}
+
+/* Visualizador */
+.proceso-visualizador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: rgba(10, 20, 40, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-y);
+  border-radius: 30px;
+  padding: 30px;
+}
+
+.proceso-nodo {
+  background: rgba(30, 40, 60, 0.8);
+  border: 2px solid var(--color-y);
+  border-radius: 16px;
+  padding: 15px;
+  min-width: 120px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+  opacity: 0.5;
+}
+
+.proceso-nodo.activo {
+  opacity: 1;
+  border-color: var(--color-x);
+  box-shadow: 0 0 30px var(--color-y);
+  transform: scale(1.05);
+}
+
+.proceso-icono-nodo {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.proceso-etiqueta-nodo {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.proceso-brillo-nodo {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border-radius: 20px;
+  background: radial-gradient(circle, var(--color-y) 80 0%, transparent 70%);
+  animation: procesoPulsar 1s ease-in-out infinite;
+  z-index: -1;
+}
+
+.proceso-linea-conexion {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-y), transparent);
+  position: relative;
+  opacity: 0.3;
+}
+
+.proceso-linea-conexion.activa {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--color-y), var(--color-x));
+}
+
+.proceso-flecha {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: var(--color-x);
+  animation: procesoMoverFlecha 1s ease-in-out infinite;
+}
+
+.proceso-flecha.moviendo {
+  animation: procesoMoverFlechaRapido 0.5s ease-in-out infinite;
+}
+
+/* Controles */
+.proceso-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.proceso-btn-control {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid var(--color-y);
+  color: var(--text-primary);
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.proceso-btn-control:hover:not(:disabled) {
+  background: var(--color-y);
+  color: var(--bg-dark);
+  transform: scale(1.05);
+}
+
+.proceso-btn-control:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.proceso-btn-reproducir {
+  background: var(--color-y);
+  border-color: var(--color-x);
+  color: var(--bg-dark);
+}
+
+.proceso-indicador-paso {
+  display: flex;
+  gap: 10px;
+}
+
+.proceso-punto-paso {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.proceso-punto-paso.activo {
+  background: var(--color-y);
+  transform: scale(1.2);
+  box-shadow: 0 0 10px var(--color-y);
+}
+
+/* Modal */
+.proceso-modal {
+  position: fixed;
+  background: rgba(10, 20, 40, 0.98);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--color-y);
+  border-radius: 16px;
+  padding: 20px;
+  width: 320px;
+  z-index: 1000000;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.8),
+    0 0 30px var(--color-y);
+  animation: procesoAparecerModal 0.3s ease-out;
+  color: var(--text-primary);
+}
+
+.proceso-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--color-y);
+  padding-bottom: 10px;
+}
+
+.proceso-modal-paso {
+  color: var(--color-y);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.proceso-modal-icono {
+  font-size: 2rem;
+}
+
+.proceso-modal h4 {
+  color: var(--color-x);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.proceso-modal p {
+  line-height: 1.5;
+  margin-bottom: 15px;
+  color: var(--text-secondary);
+}
+
+.proceso-modal-detalle {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.proceso-badge-modal {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid var(--color-y);
+  border-radius: 12px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  color: var(--color-y);
+}
+
+.proceso-modal-guion {
+  background: rgba(220, 38, 38, 0.1);
+  border-left: 3px solid var(--color-x);
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--color-x);
+}
+
+/* Animaciones */
+@keyframes procesoFlotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes procesoPulsar {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes procesoMoverFlecha {
+  0%,
+  100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(8px);
+  }
+}
+
+@keyframes procesoMoverFlechaRapido {
+  0%,
+  100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  25% {
+    transform: translateY(-50%) translateX(12px);
+  }
+  75% {
+    transform: translateY(-50%) translateX(-4px);
+  }
+}
+
+@keyframes procesoAparecerModal {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.flotante {
+  animation: procesoFlotar 3s ease-in-out infinite;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .proceso-visualizador {
+    flex-direction: column;
+  }
+
+  .proceso-linea-conexion {
+    width: 2px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--color-y), transparent);
+  }
+
+  .proceso-flecha {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%) rotate(90deg);
+  }
+
+  .proceso-modal {
+    width: 280px;
+  }
+}

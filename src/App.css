@@ -1,0 +1,50 @@
+/* ============================================
+   ESTILOS PRINCIPALES DE APP
+   ============================================ */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 0;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  max-width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Para cuando el sidebar esté presente (lo añadiremos después) */
+@media (min-width: 769px) {
+  .main-content {
+    margin-left: var(--sidebar-width);
+    max-width: calc(100% - var(--sidebar-width));
+  }
+}
+
+/* Secciones generales */
+section {
+  margin-bottom: var(--spacing-3xl);
+  scroll-margin-top: var(--spacing-xl);
+}
+
+/* Contenedor para cada módulo */
+.module-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    padding: var(--spacing-lg);
+  }
+
+  section {
+    margin-bottom: var(--spacing-2xl);
+  }
+}

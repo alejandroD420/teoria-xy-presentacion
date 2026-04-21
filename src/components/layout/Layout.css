@@ -1,0 +1,35 @@
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  max-width: calc(100% - var(--sidebar-width));
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Cuando el sidebar está colapsado, añadir clase al main */
+.main-content.sidebar-collapsed {
+  margin-left: 80px;
+  max-width: calc(100% - 80px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    max-width: 100%;
+    padding: var(--spacing-lg);
+  }
+}

@@ -1,0 +1,69 @@
+/* ============================================
+   PÁGINA - ÍNDICE
+   ============================================ */
+
+.page-indice {
+  min-height: 100vh;
+  padding: var(--spacing-2xl) 0;
+}
+
+.indice-header {
+  text-align: center;
+  margin-bottom: var(--spacing-3xl);
+}
+
+.indice-header h1 {
+  font-size: var(--text-4xl);
+  margin-bottom: var(--spacing-md);
+  background: linear-gradient(135deg, var(--color-x), var(--color-y));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.indice-header p {
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+}
+
+.indice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacing-xl);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.indice-footer {
+  text-align: center;
+  margin-top: var(--spacing-3xl);
+  padding: var(--spacing-xl);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.indice-total {
+  margin-top: var(--spacing-sm);
+  color: var(--color-y);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-indice {
+    padding: var(--spacing-lg);
+  }
+
+  .indice-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .indice-header h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .indice-header p {
+    font-size: var(--text-base);
+  }
+}
